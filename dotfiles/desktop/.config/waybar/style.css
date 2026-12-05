@@ -9,7 +9,7 @@
 
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     border: none;
     border-radius: 0;
@@ -72,7 +72,7 @@ window#waybar {
 
 #custom-launcher {
     color: @accent;
-    font-size: 18px;
+    font-size: 19px;
 }
 
 #window {

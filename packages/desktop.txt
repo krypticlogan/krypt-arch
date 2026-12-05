@@ -12,7 +12,6 @@ kitty
 pipewire-audio
 pipewire-pulse
 wireplumber
-networkmanager
 network-manager-applet
 udiskie
 blueman

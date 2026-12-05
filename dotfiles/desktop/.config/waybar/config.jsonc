@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 34,
+    "height": 38,
     "spacing": 4,
     "margin-top": 6,
     "margin-left": 8,
@@ -105,7 +105,7 @@
         "tooltip-format-connected": "{device_alias}",
         "on-click": "blueman-manager"
     },
-
+    
     "network": {
         "format-wifi": "󰤨",
         "format-ethernet": "󰈀",
@@ -135,7 +135,7 @@
     },
 
     "tray": {
-        "icon-size": 16,
+        "icon-size": 18,
         "spacing": 8
     },
 

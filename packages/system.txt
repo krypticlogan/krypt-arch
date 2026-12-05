@@ -1,0 +1,6 @@
+networkmanager
+bluez
+systemd
+greetd
+greetd-tuigreet
+gnome-keyring

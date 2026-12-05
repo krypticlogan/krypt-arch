@@ -5,7 +5,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
 
     -- System tray
-    hl.exec_cmd("nm-applet --indicator")
+    -- hl.exec_cmd("nm-applet --indicator")
+    -- hl.exec_cmd("blueman-applet")
     hl.exec_cmd("udiskie --tray")
 
     -- Clipboard history
