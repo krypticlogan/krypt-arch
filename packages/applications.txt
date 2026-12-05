@@ -1,0 +1,6 @@
+thunar
+gvfs
+zed
+github-cli
+btop
+pavucontrol

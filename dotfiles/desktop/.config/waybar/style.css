@@ -1,0 +1,130 @@
+@define-color bg #17191e;
+@define-color surface #24272f;
+@define-color fg #cdd6f4;
+@define-color muted #7f849c;
+@define-color accent #89b4fa;
+@define-color green #a6e3a1;
+@define-color yellow #f9e2af;
+@define-color red #f38ba8;
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @bg;
+    color: @fg;
+    border: 1px solid @surface;
+    border-radius: 9px;
+}
+
+.modules-left,
+.modules-right {
+    padding: 0 6px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: @muted;
+    padding: 0 9px;
+    margin: 4px 2px;
+    border-radius: 5px;
+}
+
+#workspaces button.active {
+    background: @accent;
+    color: @bg;
+}
+
+#workspaces button.urgent {
+    background: @red;
+    color: @bg;
+}
+
+#workspaces button:hover {
+    background: @surface;
+    color: @fg;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#custom-launcher,
+#custom-notifications,
+#custom-power,
+#clock,
+#mpris,
+#cpu,
+#memory,
+#backlight,
+#pulseaudio,
+#bluetooth,
+#network,
+#battery,
+#tray,
+#window {
+    padding: 0 9px;
+}
+
+#custom-launcher {
+    color: @accent;
+    font-size: 18px;
+}
+
+#window {
+    color: @muted;
+}
+
+#clock {
+    font-weight: bold;
+}
+
+#mpris {
+    color: @green;
+}
+
+#backlight {
+    color: @yellow;
+}
+
+#pulseaudio,
+#bluetooth {
+    color: @accent;
+}
+
+#network {
+    color: @green;
+}
+
+#network.disconnected,
+#pulseaudio.muted {
+    color: @muted;
+}
+
+#battery.charging {
+    color: @green;
+}
+
+#battery.warning {
+    color: @yellow;
+}
+
+#battery.critical,
+#custom-power {
+    color: @red;
+}
+
+tooltip {
+    background: @bg;
+    border: 1px solid @surface;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: @fg;
+    padding: 5px;
+}
