@@ -41,22 +41,38 @@ window#waybar > box {
 #workspaces button {
     background: transparent;
     color: @muted;
-    padding: 0 7px;
+    padding: 0 11px;
     margin: 6px 1px;
 }
 
+#workspaces button.visible,
+#workspaces button.active,
+#workspaces button.urgent,
+#workspaces button:hover {
+    background-image: linear-gradient(107deg,
+        transparent 9px, currentColor 10px,
+        currentColor calc(100% - 10px), transparent calc(100% - 9px));
+}
+
 #workspaces button.visible {
-    background: alpha(@accent, 0.16);
-    color: @fg;
+    color: alpha(@accent, 0.16);
 }
 
 #workspaces button.active {
-    background: @accent;
-    color: @bg;
+    color: @accent;
 }
 
 #workspaces button.urgent {
-    background: @red;
+    color: @red;
+}
+
+#workspaces button.visible label,
+#workspaces button:hover label {
+    color: @fg;
+}
+
+#workspaces button.active label,
+#workspaces button.urgent label {
     color: @bg;
 }
 
@@ -66,8 +82,7 @@ window#waybar > box {
 }
 
 #workspaces button:hover:not(.active):not(.urgent) {
-    background: alpha(@accent, 0.12);
-    color: @fg;
+    color: alpha(@accent, 0.12);
 }
 
 #custom-launcher,
