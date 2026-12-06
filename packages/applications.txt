@@ -4,3 +4,4 @@ zed
 github-cli
 btop
 pavucontrol
+mpv
