@@ -24,8 +24,8 @@ window#waybar {
 }
 
 window#waybar > box {
-    background: linear-gradient(110deg, alpha(#302438, 0.84), alpha(@bg, 0.72) 52%, alpha(#211a2b, 0.82));
-    border: 1px solid alpha(@accent, 0.28);
+    background: linear-gradient(110deg, alpha(#291f32, 0.87), alpha(@bg, 0.78) 54%, alpha(#211a2b, 0.86));
+    border: 1px solid alpha(@accent, 0.3);
     border-radius: 18px;
 }
 
@@ -34,12 +34,17 @@ window#waybar > box {
     padding: 0 6px;
 }
 
-#workspaces {
-    margin: 6px 0 6px 7px;
+#workspaces,
+#telemetry {
+    margin: 6px 0;
     padding: 0 2px;
     border-radius: 14px;
     background: alpha(#110e16, 0.55);
     border: 1px solid alpha(@accent, 0.14);
+}
+
+#workspaces {
+    margin-left: 7px;
 }
 
 #workspaces button {
@@ -134,6 +139,32 @@ window#waybar > box {
     font-weight: 800;
 }
 
+#clock:hover {
+    background: alpha(@accent, 0.22);
+    border-color: alpha(@accent, 0.35);
+}
+
+#cpu:hover,
+#memory:hover,
+#custom-storage:hover {
+    background: alpha(@accent, 0.13);
+    border-radius: 10px;
+}
+
+#backlight,
+#pulseaudio,
+#custom-notifications,
+#custom-power {
+    margin: 6px 0;
+    border-radius: 12px;
+}
+
+#backlight:hover,
+#pulseaudio:hover,
+#custom-notifications:hover {
+    background-color: alpha(@accent, 0.14);
+}
+
 #mpris {
     color: @green;
 }
@@ -174,6 +205,10 @@ window#waybar > box {
 
 #custom-power {
     color: @red;
+}
+
+#custom-power:hover {
+    background-color: alpha(@red, 0.17);
 }
 
 tooltip {

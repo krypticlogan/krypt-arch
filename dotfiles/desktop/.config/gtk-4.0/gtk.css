@@ -1,0 +1,20 @@
+window,
+popover,
+dialog {
+    --window-bg-color: #211c2a;
+    --window-fg-color: #f4effa;
+    --view-bg-color: #17151d;
+    --view-fg-color: #f4effa;
+    --headerbar-bg-color: #292234;
+    --headerbar-fg-color: #f4effa;
+    --headerbar-backdrop-color: #211c2a;
+    --popover-bg-color: #292234;
+    --popover-fg-color: #f4effa;
+    --dialog-bg-color: #292234;
+    --dialog-fg-color: #f4effa;
+    --card-bg-color: #292234;
+    --card-fg-color: #f4effa;
+    --accent-color: #d9b6e4;
+    --accent-bg-color: #bf9ecb;
+    --accent-fg-color: #17151d;
+}

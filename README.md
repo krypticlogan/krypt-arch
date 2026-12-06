@@ -63,6 +63,7 @@ Package selection is defined in `packages/` and follows Arch's current repositor
 - Middle-click Waybar’s volume indicator to open audio profiles for speakers and HDMI.
 - The hardware volume, microphone mute, and built-in display brightness keys show a brief level indicator through SwayNC.
 - **Super+L** locks the session. Hypridle also locks after ten idle minutes and before suspend, and powers off the displays after fifteen idle minutes. Input wakes the displays. The power menu handles suspend and shutdown.
+- The lock screen uses the bundled Violet Hour wallpaper. GTK file managers and dialogs use the same plum palette as the bar and calendar.
 
 ## Preview desktop changes
 
@@ -72,7 +73,7 @@ From a terminal in Hyprland, run this from the checkout:
 ./scripts/preview.sh
 ```
 
-Stow links point into the checkout, so a branch switch changes the files behind existing links. The preview command validates Hyprland, applies any new links, and reloads Hyprland, Waybar, SwayNC, and Kitty. Reopen the launcher and wallpaper picker to see their changes. Sign out and back in to apply services and programs configured to start at login.
+Stow links point into the checkout, so a branch switch changes the files behind existing links. The preview command validates Hyprland, applies any new links, and reloads Hyprland, Waybar, SwayNC, and Kitty. Reopen GTK apps, the launcher, and the wallpaper picker to see their changes. The lock screen reads its settings the next time you lock. Sign out and back in to apply services and programs configured to start at login.
 
 ## Greeter previews and rollback
 

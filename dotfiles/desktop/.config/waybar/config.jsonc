@@ -21,9 +21,7 @@
     ],
 
     "modules-right": [
-        "cpu",
-        "memory",
-        "custom/storage",
+        "group/telemetry",
         "backlight",
         "pulseaudio",
         "bluetooth",
@@ -82,6 +80,11 @@
         "format": "{:%H:%M}",
         "on-click": "python ~/.config/waybar/calendar-popup.py",
         "tooltip-format": "{:%A, %B %d, %Y}"
+    },
+
+    "group/telemetry": {
+        "orientation": "horizontal",
+        "modules": ["cpu", "memory", "custom/storage"]
     },
 
     "cpu": {

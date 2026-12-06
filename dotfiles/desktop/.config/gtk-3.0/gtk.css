@@ -1,0 +1,53 @@
+@define-color theme_bg_color #211c2a;
+@define-color theme_fg_color #f4effa;
+@define-color theme_base_color #17151d;
+@define-color theme_text_color #f4effa;
+@define-color theme_selected_bg_color #bf9ecb;
+@define-color theme_selected_fg_color #17151d;
+@define-color theme_unfocused_bg_color #211c2a;
+@define-color theme_unfocused_fg_color #dbd1e4;
+@define-color theme_unfocused_base_color #17151d;
+@define-color theme_unfocused_text_color #dbd1e4;
+@define-color theme_unfocused_selected_bg_color #50435f;
+@define-color theme_unfocused_selected_fg_color #f4effa;
+
+window.background:not(#waybar):not(#krypt-calendar) {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+headerbar {
+    background-color: #292234;
+    background-image: none;
+    border-bottom-color: #3b3247;
+}
+
+treeview.view,
+iconview.view {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+}
+
+treeview.view:selected,
+iconview.view:selected {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+treeview.view:selected:backdrop,
+iconview.view:selected:backdrop {
+    background-color: @theme_unfocused_selected_bg_color;
+    color: @theme_unfocused_selected_fg_color;
+}
+
+menu,
+popover.background {
+    background-color: #292234;
+    color: @theme_fg_color;
+    border-color: #50435f;
+}
+
+menuitem:hover {
+    background-color: #50435f;
+    color: @theme_fg_color;
+}

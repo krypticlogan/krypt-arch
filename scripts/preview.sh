@@ -26,4 +26,4 @@ if pgrep -u "$UID" -x kitty >/dev/null; then
     pkill -USR1 -u "$UID" -x kitty
 fi
 
-printf 'Desktop preview ready. Reopen the launcher or wallpaper picker to see their changes.\n'
+printf 'Desktop preview ready. Reopen GTK apps, the launcher, or the wallpaper picker to see their changes.\n'
