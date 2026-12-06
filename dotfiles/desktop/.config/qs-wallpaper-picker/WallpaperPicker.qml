@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import QtCore
@@ -21,10 +22,26 @@ Item {
         fileMode: FileDialog.OpenFiles
 
         onAccepted: {
+            const files = []
             for (let i = 0; i < selectedFiles.length; i++) {
-                window.importWallpaper(selectedFiles[i])
+                files.push(decodeURIComponent(selectedFiles[i].toString().replace(/^file:\/\//, "")))
             }
-            window.reloadFolder()
+            if (files.length)
+                window.runWallpaperFileAction("import", [window.srcDir, ...files])
+        }
+    }
+
+    Controls.Menu {
+        id: wallpaperMenu
+        property string imagePath: ""
+        palette.window: _theme.surface0
+        palette.windowText: _theme.text
+        palette.highlight: _theme.surface2
+        palette.highlightedText: _theme.text
+
+        Controls.MenuItem {
+            text: "Use for Lock Screen"
+            onTriggered: window.runWallpaperFileAction("lock", [wallpaperMenu.imagePath])
         }
     }
 
@@ -508,12 +525,14 @@ Item {
         return encoded;
     }
 
-    function importWallpaper(fileUrl) {
-        let src = decodeURIComponent(fileUrl.toString().replace("file://", ""));
-        let destDir = window.srcDir;
-
-        let cmd = `cp "${src}" "${destDir}/"`;
-        Quickshell.execDetached(["bash", "-c", cmd]);
+    function runWallpaperFileAction(action, args) {
+        if (wallpaperFileProcess.running)
+            return
+        wallpaperFileProcess.action = action
+        window.actionMessage = action === "import" ? "Importing images…" : "Updating lock screen…"
+        actionMessageTimer.stop()
+        wallpaperFileProcess.command = ["bash", window.resolveProjectScript("scripts/wallpaper-files.sh"), action, ...args]
+        wallpaperFileProcess.running = true
     }
 
     function reloadFolder() {
@@ -779,6 +798,27 @@ Item {
         folder: "file://" + window.srcDir
         nameFilters: ["*.jpg", "*.jpeg", "*.png", "*.webp", "*.gif", "*.mp4", "*.mkv", "*.mov", "*.webm"]
         showDirs: false
+    }
+
+    Process {
+        id: wallpaperFileProcess
+        property string action: ""
+
+        stdout: StdioCollector { id: wallpaperFileResult }
+
+        onExited: exitCode => {
+            if (action === "import" && exitCode === 0) {
+                window.isOnlineSearch = false
+                window.currentFilter = "All"
+                localProxyModel.clear()
+                window.reloadFolder()
+            }
+            window.actionMessage = exitCode === 0
+                ? wallpaperFileResult.text.trim()
+                : (action === "import" ? "Could not import images" : "Could not set lock screen image")
+            actionMessageTimer.restart()
+            view.forceActiveFocus()
+        }
     }
 
     Process {
@@ -1470,9 +1510,17 @@ Item {
                 
                 MouseArea {
                     anchors.fill: parent
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
                     // Lock inputs completely on the delegate as well
                     enabled: delegateRoot.matchesFilter && !window.isScrollingBlocked && !window.isApplying
-                    onClicked: {
+                    onClicked: mouse => {
+                        if (mouse.button === Qt.RightButton) {
+                            if (!window.isOnlineSearch && !delegateRoot.isVideo && !wallpaperFileProcess.running) {
+                                wallpaperMenu.imagePath = window.srcDir + "/" + delegateRoot.safeFileName
+                                wallpaperMenu.popup()
+                            }
+                            return
+                        }
                         delegateRoot.pressScale = 0.94
                         clickPulseReset.start()
                         view.currentIndex = index
@@ -1839,6 +1887,21 @@ Item {
                 }
             }
 
+
+            Controls.Button {
+                id: importButton
+                text: "Import"
+                height: window.s(36)
+                anchors.verticalCenter: parent.verticalCenter
+                enabled: !window.isApplying && !window.isSearchingOnline && !wallpaperFileProcess.running
+                palette.buttonText: _theme.text
+                background: Rectangle {
+                    color: importButton.hovered ? _theme.surface2 : _theme.surface0
+                    border.color: _theme.surface2
+                    radius: window.s(8)
+                }
+                onClicked: fileDialog.open()
+            }
 
             Rectangle {
                 id: searchBox

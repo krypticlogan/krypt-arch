@@ -49,7 +49,7 @@ Package selection is defined in `packages/` and follows Arch's current repositor
 ## Everyday use
 
 - **Super+Shift+/** opens keyboard shortcuts. Right-clicking the Waybar launcher opens the same list.
-- **Super+W** opens [QS Wallpaper Picker](https://github.com/magetsu002/qs-wallpaper-picker). Choose the bundled violet-hour wallpaper or put your own wallpapers in `~/.local/share/wallpapers`. The last selection is restored on sign-in. The bundled picker is based on upstream revision `64692fa`.
+- **Super+W** opens [QS Wallpaper Picker](https://github.com/magetsu002/qs-wallpaper-picker). Click **Import** to copy images into `~/.local/share/wallpapers`, or click an image to set your desktop wallpaper. The last desktop selection is restored on sign-in. The bundled picker is based on upstream revision `64692fa`.
 - **Super+Alt+W** toggles Waybar to give the wallpaper the full desktop.
 - Click the Waybar clock to open the calendar. Hover over storage usage to see mounted drives.
 - **Super+N** opens notifications. Right-click the Waybar notification icon to toggle Do Not Disturb.
@@ -63,7 +63,7 @@ Package selection is defined in `packages/` and follows Arch's current repositor
 - Middle-click Waybar’s volume indicator to open audio profiles for speakers and HDMI.
 - The hardware volume, microphone mute, and built-in display brightness keys show a brief level indicator through SwayNC.
 - **Super+L** locks the session. Hypridle also locks after ten idle minutes and before suspend, and powers off the displays after fifteen idle minutes. Input wakes the displays. The power menu handles suspend and shutdown.
-- The lock screen uses the bundled Violet Hour wallpaper. GTK file managers and dialogs use the same plum palette as the bar and calendar.
+- The lock screen starts with the bundled Violet Hour wallpaper. In the wallpaper picker, right-click a local image and select **Use for Lock Screen**. It appears the next time you lock. GTK file managers and dialogs use the same plum palette as the bar and calendar.
 
 ## Preview desktop changes
 
