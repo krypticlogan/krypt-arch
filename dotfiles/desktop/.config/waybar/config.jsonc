@@ -44,11 +44,12 @@
     "hyprland/workspaces": {
         "format": "{icon}{id}",
         "format-icons": {
-            "1": " ",
-            "2": " ",
-            "3": "󰖟 ",
-            "4": "󰐊 ",
-            "9": " ",
+            "active:1": "  ",
+            "active:2": "  ",
+            "active:3": "󰖟  ",
+            "active:4": "󰐊  ",
+            "active:9": "  ",
+            "active": "  ",
             "default": ""
         },
         "tooltips": {
@@ -162,7 +163,7 @@
 
     "tray": {
         "icon-size": 22,
-        "spacing": 8,
+        "spacing": 6,
         "ignore-list": ["udiskie", "spotifast", "Spotifast"],
         "orders": { "nm-applet": -100 },
         "icons": {

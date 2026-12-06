@@ -41,8 +41,8 @@ window#waybar > box {
 #workspaces button {
     background: transparent;
     color: @muted;
-    padding: 0 11px;
-    margin: 6px 1px;
+    padding: 0 14px;
+    margin: 6px 2px;
 }
 
 #workspaces button.visible,
@@ -86,21 +86,23 @@ window#waybar > box {
 }
 
 #custom-launcher,
-#custom-notifications,
-#custom-power,
-#custom-extras,
 #clock,
 #mpris,
+#window {
+    padding: 0 7px;
+}
+
 #cpu,
 #memory,
 #custom-storage,
 #backlight,
 #pulseaudio,
-#bluetooth,
-#battery,
-#tray,
-#window {
-    padding: 0 7px;
+#battery {
+    padding: 0 6px;
+}
+
+#tray {
+    padding: 0 4px;
 }
 
 #custom-launcher {
@@ -117,10 +119,10 @@ window#waybar > box {
 #custom-extras,
 #custom-power {
     font-size: 18px;
+    min-width: 30px;
 }
 
 #custom-extras {
-    min-width: 10px;
     background-image: url("extras-closed.svg");
     background-repeat: no-repeat;
     background-position: center;
