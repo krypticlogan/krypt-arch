@@ -21,7 +21,9 @@
     ],
 
     "modules-right": [
-        "group/telemetry",
+        "cpu",
+        "memory",
+        "custom/storage",
         "backlight",
         "pulseaudio",
         "bluetooth",
@@ -40,15 +42,7 @@
     },
 
     "hyprland/workspaces": {
-        "format": "{icon}{id}",
-        "format-icons": {
-            "1": " ",
-            "2": " ",
-            "3": "󰖟 ",
-            "4": "󰐊 ",
-            "9": " ",
-            "default": ""
-        },
+        "format": "{id}",
         "tooltips": {
             "1": "1 · Terminal",
             "2": "2 · Editor",
@@ -80,11 +74,6 @@
         "format": "{:%H:%M}",
         "on-click": "python ~/.config/waybar/calendar-popup.py",
         "tooltip-format": "{:%A, %B %d, %Y}"
-    },
-
-    "group/telemetry": {
-        "orientation": "horizontal",
-        "modules": ["cpu", "memory", "custom/storage"]
     },
 
     "cpu": {

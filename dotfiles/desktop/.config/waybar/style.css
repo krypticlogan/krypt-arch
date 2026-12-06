@@ -24,23 +24,14 @@ window#waybar {
 }
 
 window#waybar > box {
-    background: linear-gradient(110deg, alpha(#291f32, 0.87), alpha(@bg, 0.78) 54%, alpha(#211a2b, 0.86));
-    border: 1px solid alpha(@accent, 0.3);
+    background: alpha(@bg, 0.84);
+    border: 1px solid alpha(@accent, 0.24);
     border-radius: 18px;
 }
 
 .modules-left,
 .modules-right {
     padding: 0 6px;
-}
-
-#workspaces,
-#telemetry {
-    margin: 6px 0;
-    padding: 0 2px;
-    border-radius: 14px;
-    background: alpha(#110e16, 0.55);
-    border: 1px solid alpha(@accent, 0.14);
 }
 
 #workspaces {
@@ -50,24 +41,23 @@ window#waybar > box {
 #workspaces button {
     background: transparent;
     color: @muted;
-    padding: 0 6px;
-    margin: 2px 1px;
-    border-radius: 11px;
+    padding: 0 7px;
+    margin: 6px 1px;
+    border-bottom: 2px solid transparent;
 }
 
 #workspaces button.visible {
     color: @fg;
-    background: alpha(@accent, 0.16);
 }
 
 #workspaces button.active {
-    background: linear-gradient(135deg, #dab9e2, @accent);
-    color: @bg;
+    color: #dab9e2;
+    border-bottom-color: @accent;
 }
 
 #workspaces button.urgent {
-    background: @red;
-    color: @bg;
+    color: @red;
+    border-bottom-color: @red;
 }
 
 #workspaces button:hover {
@@ -76,7 +66,7 @@ window#waybar > box {
 }
 
 #workspaces button:hover:not(.active):not(.urgent) {
-    background: alpha(@accent, 0.23);
+    background: alpha(@accent, 0.12);
     color: @fg;
 }
 
@@ -131,38 +121,12 @@ window#waybar > box {
 }
 
 #clock {
-    margin: 6px 0;
     padding: 0 10px;
-    border-radius: 14px;
-    background: alpha(@accent, 0.11);
-    border: 1px solid alpha(@accent, 0.14);
     font-weight: 800;
 }
 
 #clock:hover {
-    background: alpha(@accent, 0.22);
-    border-color: alpha(@accent, 0.35);
-}
-
-#cpu:hover,
-#memory:hover,
-#custom-storage:hover {
-    background: alpha(@accent, 0.13);
-    border-radius: 10px;
-}
-
-#backlight,
-#pulseaudio,
-#custom-notifications,
-#custom-power {
-    margin: 6px 0;
-    border-radius: 12px;
-}
-
-#backlight:hover,
-#pulseaudio:hover,
-#custom-notifications:hover {
-    background-color: alpha(@accent, 0.14);
+    color: @accent;
 }
 
 #mpris {
@@ -205,10 +169,6 @@ window#waybar > box {
 
 #custom-power {
     color: @red;
-}
-
-#custom-power:hover {
-    background-color: alpha(@red, 0.17);
 }
 
 tooltip {
