@@ -1,0 +1,44 @@
+@import url("style.css");
+
+window#krypt-calendar {
+    background: transparent;
+}
+
+#calendar-panel {
+    background: alpha(@bg, 0.9);
+    border: 1px solid alpha(@accent, 0.35);
+    border-radius: 9px;
+    padding: 12px;
+    color: @fg;
+}
+
+#calendar-date {
+    font-family: "Noto Sans";
+    font-weight: 700;
+    color: @accent;
+}
+
+#calendar-panel calendar {
+    background: transparent;
+    color: @fg;
+    padding: 3px;
+}
+
+#calendar-panel calendar.header,
+#calendar-panel calendar.button {
+    color: @accent;
+}
+
+#calendar-panel calendar.highlight {
+    color: @muted;
+}
+
+#calendar-panel calendar:indeterminate {
+    color: alpha(@muted, 0.65);
+}
+
+#calendar-panel calendar:selected {
+    background: @accent;
+    color: @bg;
+    border-radius: 4px;
+}

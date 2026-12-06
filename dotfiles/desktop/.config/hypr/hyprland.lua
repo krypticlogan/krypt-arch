@@ -13,6 +13,17 @@ hl.monitor({
     scale    = "auto",
 })
 
+-- nwg-displays writes these machine-specific rules when a layout is saved.
+local hypr_config_dir = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/hypr"
+for _, module in ipairs({ "monitors", "workspaces" }) do
+    local path = hypr_config_dir .. "/" .. module .. ".lua"
+    local file = io.open(path, "r")
+    if file then
+        file:close()
+        dofile(path)
+    end
+end
+
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -51,17 +62,17 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = 12,
 
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = "rgba(bf9ecbee)",
+            inactive_border = "rgba(3b3247b3)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-        resize_on_border = false,
+        resize_on_border = true,
 
         -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
         allow_tearing = false,
@@ -78,16 +89,17 @@ hl.config({
         inactive_opacity = 1.0,
 
         shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
+            enabled        = true,
+            range          = 16,
+            render_power   = 2,
+            color          = 0xb0090610,
+            color_inactive = 0x70090610,
         },
 
         blur = {
             enabled   = true,
-            size      = 3,
-            passes    = 1,
+            size      = 5,
+            passes    = 2,
             vibrancy  = 0.1696,
         },
     },
@@ -110,10 +122,10 @@ hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, da
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 0.9, bezier = "quick", style = "popin 96%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 0.65, bezier = "quick", style = "popin 96%" })
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 0.85, bezier = "quick" })
+hl.animation({ leaf = "fadeOut", enabled = true, speed = 0.65, bezier = "quick" })
 hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
 hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
 hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
@@ -313,13 +325,39 @@ hl.window_rule({
     no_focus = true,
 })
 
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
+-- Blur tinted launchers and panels while leaving fully transparent corners clear.
+hl.layer_rule({
+    name = "desktop-surface-blur",
+    match = { namespace = "^(waybar|fuzzel|krypt-calendar|swaync-control-center|swaync-notification-window)$" },
+    blur = true,
+    ignore_alpha = 0.12,
+})
+
+hl.window_rule({
+    name = "terminal-workspace",
+    match = { class = "^kitty$" },
+    workspace = "1",
+})
+
+hl.window_rule({
+    name = "zed-workspace",
+    match = { class = "^dev[.]zed[.]Zed$" },
+    workspace = "2",
+})
+
+hl.window_rule({
+    name = "browser-workspace",
+    match = { class = "^(zen|zen-browser)$" },
+    workspace = "3",
+})
+
+hl.window_rule({
+    name = "btop-monitor",
+    match = { class = "^krypt-btop$" },
+    float = true,
+    center = true,
+    size = "monitor_w*0.92 monitor_h*0.84",
+})
 
 -- Hyprland-run windowrule
 hl.window_rule({

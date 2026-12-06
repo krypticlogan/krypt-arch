@@ -1,0 +1,55 @@
+:root {
+  --cc-bg: rgba(23, 21, 29, 0.90);
+  --noti-border-color: #3b3247;
+  --noti-bg: 36, 32, 44;
+  --noti-bg-alpha: 0.94;
+  --noti-bg-darker: #17151d;
+  --noti-bg-hover: #322b40;
+  --noti-bg-focus: #50435f;
+  --noti-close-bg: #3b3247;
+  --noti-close-bg-hover: #50435f;
+  --text-color: #f4effa;
+  --text-color-disabled: #aaa2b6;
+  --bg-selected: #bf9ecb;
+  --border-radius: 10px;
+  --notification-icon-size: 44px;
+  --font-size-body: 14px;
+  --font-size-summary: 15px;
+}
+
+notificationwindow,
+blankwindow {
+  background: transparent;
+  font-family: "Noto Sans";
+}
+
+.control-center {
+  border: 1px solid var(--noti-border-color);
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: #d0848e;
+}
+
+.widget-title > label {
+  color: #bf9ecb;
+}
+
+.widget-title > button {
+  background: #24202c;
+  color: var(--text-color);
+  border: 1px solid var(--noti-border-color);
+  box-shadow: none;
+}
+
+.widget-title > button:hover {
+  background: #50435f;
+}
+
+.widget-dnd switch:checked {
+  background: #bf9ecb;
+}
+
+.widget-dnd switch:checked slider {
+  background: #17151d;
+}

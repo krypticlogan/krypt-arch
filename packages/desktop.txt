@@ -1,4 +1,6 @@
 hyprland
+nwg-displays
+hyprpm
 hyprpaper
 hypridle
 hyprlock
@@ -6,6 +8,8 @@ uwsm
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
 waybar
+python-gobject
+gtk-layer-shell
 swaync
 fuzzel
 kitty
@@ -22,3 +26,10 @@ slurp
 jq
 brightnessctl
 playerctl
+awww
+quickshell
+imagemagick
+python
+qt6-multimedia
+qt6-multimedia-ffmpeg
+ffmpeg

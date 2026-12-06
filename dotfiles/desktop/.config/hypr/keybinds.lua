@@ -21,7 +21,7 @@ local function exec(key, command, description)
 end
 
 -- Wallpapers
-exec("W", "waypaper --backend hyprpaper", "Select wallpaper")
+exec("W", "~/.config/hypr/scripts/wallpaper-picker.sh", "Select wallpaper")
 -- ============================================================
 -- Applications
 -- ============================================================
@@ -31,12 +31,15 @@ exec("B", programs.browser, "Open browser")
 exec("T", programs.terminal, "Open terminal")
 exec("E", programs.file_manager, "Open file manager")
 exec("Z", programs.editor, "Open editor")
+exec("SHIFT + D", "nwg-displays", "Arrange displays")
 
 -- ============================================================
 -- Window management
 -- ============================================================
 
 bind("Q", dsp.window.close(), "Close active window")
+bind("H", dsp.window.move({ workspace = "special:minimized", follow = false }), "Minimize active window")
+bind("SHIFT + H", dsp.workspace.toggle_special("minimized"), "Show or hide minimized windows")
 bind("F", dsp.window.fullscreen(), "Toggle fullscreen")
 bind("V", dsp.window.float({ action = "toggle" }), "Toggle floating")
 bind("P", dsp.window.pseudo(), "Toggle pseudo-tiling")
@@ -63,6 +66,15 @@ end
 -- ============================================================
 -- Workspaces
 -- ============================================================
+
+bind("TAB", function()
+    local ok = pcall(function()
+        hl.plugin.hyprexpo.expo("toggle")
+    end)
+    if not ok then
+        hl.exec_cmd("notify-send 'Workspace overview' 'HyprExpo is not loaded'")
+    end
+end, "Toggle workspace overview")
 
 for i = 1, 10 do
     local key = tostring(i % 10)

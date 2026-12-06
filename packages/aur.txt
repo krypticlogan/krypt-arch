@@ -1,2 +1,3 @@
-waypaper
 zen-browser-bin
+spotifast-bin
+mpvpaper

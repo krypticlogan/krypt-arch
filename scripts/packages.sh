@@ -7,11 +7,15 @@ if (( EUID == 0 )); then
 fi
 
 project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
-
-if ! command -v paru >/dev/null; then
-    echo "Paru is required to install the AUR packages." >&2
-    exit 1
-fi
-
 mapfile -t aur_packages < "$project/packages/aur.txt"
-paru -S --needed "${aur_packages[@]}"
+build_dir=$(mktemp -d)
+trap 'rm -rf -- "$build_dir"' EXIT
+
+for package in "${aur_packages[@]}"; do
+    if pacman -Qq "$package" >/dev/null 2>&1; then
+        continue
+    fi
+    checkout=$build_dir/$package
+    git clone --depth=1 "https://aur.archlinux.org/$package.git" "$checkout"
+    (cd -- "$checkout" && makepkg --syncdeps --install --needed --noconfirm)
+done

@@ -1,0 +1,3 @@
+# Preserve the upstream formatting of bundled Quickshell sources.
+dotfiles/desktop/.config/qs-wallpaper-picker/*.qml whitespace=-blank-at-eol
+dotfiles/desktop/.config/qs-wallpaper-picker/*.js whitespace=-blank-at-eol

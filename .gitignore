@@ -1,3 +1,13 @@
 /.agents/
 /.aws/
 /.codex/
+
+# Per-machine output from nwg-displays
+/dotfiles/desktop/.config/hypr/monitors.conf
+/dotfiles/desktop/.config/hypr/monitors.lua
+/dotfiles/desktop/.config/hypr/workspaces.conf
+/dotfiles/desktop/.config/hypr/workspaces.lua
+
+# Generated Python caches
+__pycache__/
+*.py[cod]

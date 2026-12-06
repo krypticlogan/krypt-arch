@@ -1,2 +1,4 @@
 stow
 zsh
+libnotify
+xdg-utils

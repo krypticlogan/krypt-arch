@@ -13,7 +13,7 @@ for group in system base desktop applications development fonts; do
     mapfile -t group_packages < "$project/packages/$group.txt"
     arch_packages+=("${group_packages[@]}")
 done
-pacman -Syu --needed "${arch_packages[@]}"
+pacman -Syu --needed --noconfirm "${arch_packages[@]}"
 
 deploy_config() {
     local source=$1 target=$2

@@ -1,11 +1,11 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 38,
+    "height": 44,
     "spacing": 4,
     "margin-top": 6,
-    "margin-left": 8,
-    "margin-right": 8,
+    "margin-left": 6,
+    "margin-right": 6,
     "reload_style_on_change": true,
 
     "modules-left": [
@@ -22,18 +22,19 @@
     "modules-right": [
         "cpu",
         "memory",
+        "custom/storage",
         "backlight",
         "pulseaudio",
         "bluetooth",
-        "network",
-        "battery",
         "tray",
+        "battery",
+        "group/extras",
         "custom/notifications",
         "custom/power"
     ],
 
     "custom/launcher": {
-        "format": "󰣇",
+        "format": " ",
         "tooltip": false,
         "on-click": "fuzzel",
         "on-click-right": "~/.config/hypr/scripts/keybinds.sh"
@@ -52,8 +53,8 @@
     },
 
     "mpris": {
-        "format": "󰎆 {artist} - {title}",
-        "format-paused": "󰏤 {title}",
+        "format": "<span size=\"large\">󰎆</span> {artist} - {title}",
+        "format-paused": "<span size=\"large\">󰏤</span> {title}",
         "max-length": 28,
         "on-click": "playerctl play-pause",
         "on-click-right": "playerctl next",
@@ -62,32 +63,47 @@
 
     "clock": {
         "format": "{:%H:%M}",
-        "format-alt": "{:%A, %B %d}",
-        "tooltip-format": "<tt>{calendar}</tt>"
+        "on-click": "python ~/.config/waybar/calendar-popup.py",
+        "tooltip-format": "{:%A, %B %d, %Y}"
     },
 
     "cpu": {
-        "format": "󰻠 {usage}%",
+        "states": {
+            "warning": 70,
+            "critical": 90
+        },
+        "format": "<span size=\"large\"></span> {usage}%",
         "interval": 3,
-        "on-click": "kitty -e btop"
+        "on-click": "kitty --class krypt-btop -o font_size=11 -e btop"
     },
 
     "memory": {
-        "format": "󰍛 {}%",
+        "states": {
+            "warning": 70,
+            "critical": 90
+        },
+        "format": "<span size=\"large\">󰍛</span> {}%",
         "interval": 3,
-        "on-click": "kitty -e btop"
+        "on-click": "kitty --class krypt-btop -o font_size=11 -e btop"
+    },
+
+    "custom/storage": {
+        "exec": "bash ~/.config/waybar/storage.sh",
+        "return-type": "json",
+        "format": "<span size=\"large\">󰋊</span> {}",
+        "interval": 15
     },
 
     "backlight": {
-        "format": "{icon} {percent}%",
+        "format": "<span size=\"large\">{icon}</span> {percent}%",
         "format-icons": ["󰃞", "󰃟", "󰃠"],
         "on-scroll-up": "brightnessctl set +5%",
         "on-scroll-down": "brightnessctl --min-value=1 set 5%-"
     },
 
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "󰝟 Muted",
+        "format": "<span size=\"large\">{icon}</span> {volume}%",
+        "format-muted": "<span size=\"large\">󰝟</span> Muted",
         "format-icons": {
             "headphone": "󰋋",
             "default": ["󰕿", "󰖀", "󰕾"]
@@ -105,24 +121,15 @@
         "tooltip-format-connected": "{device_alias}",
         "on-click": "blueman-manager"
     },
-    
-    "network": {
-        "format-wifi": "󰤨",
-        "format-ethernet": "󰈀",
-        "format-disconnected": "󰤭",
-        "tooltip-format-wifi": "{essid}\nSignal: {signalStrength}%\n{ipaddr}",
-        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
-        "on-click": "kitty -e nmtui"
-    },
 
     "battery": {
         "states": {
-            "warning": 25,
-            "critical": 10
+            "warning": 80,
+            "critical": 20
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": "󰂄 {capacity}%",
-        "format-plugged": "󰚥 {capacity}%",
+        "format": "<span size=\"large\">{icon}</span> {capacity}%",
+        "format-charging": "<span size=\"large\">󰂄</span> {capacity}%",
+        "format-plugged": "<span size=\"large\">󰚥</span> {capacity}%",
         "format-icons": [
             "󰁺",
             "󰁻",
@@ -135,8 +142,34 @@
     },
 
     "tray": {
-        "icon-size": 18,
-        "spacing": 8
+        "icon-size": 22,
+        "spacing": 8,
+        "ignore-list": ["udiskie", "spotifast", "Spotifast"],
+        "orders": { "nm-applet": -100 },
+        "icons": {
+            "nm-applet": "krypt-waybar-wifi",
+            "blueman": false
+        }
+    },
+
+    "group/extras": {
+        "orientation": "inherit",
+        "drawer": {
+            "reveal-delay": 120,
+            "transition-duration": 160
+        },
+        "modules": ["custom/extras", "tray#extras"]
+    },
+
+    "custom/extras": {
+        "format": " ",
+        "tooltip-format": "Extras"
+    },
+
+    "tray#extras": {
+        "icon-size": 22,
+        "spacing": 6,
+        "ignore-list": ["nm-applet", "blueman"]
     },
 
     "custom/notifications": {
