@@ -5,29 +5,29 @@ import Quickshell.Io
 Item {
     id: root
 
-    // Explicitly typed as 'color' for strict QML binding
-    property color base: "#1e1e2e"
-    property color mantle: "#181825"
-    property color crust: "#11111b"
-    property color text: "#cdd6f4"
-    property color subtext0: "#a6adc8"
-    property color subtext1: "#bac2de"
-    property color surface0: "#313244"
-    property color surface1: "#45475a"
-    property color surface2: "#585b70"
-    property color overlay0: "#6c7086"
-    property color overlay1: "#7f849c"
-    property color overlay2: "#9399b2"
-    property color blue: "#89b4fa"
-    property color sapphire: "#74c7ec"
-    property color peach: "#fab387"
-    property color green: "#a6e3a1"
-    property color red: "#f38ba8"
-    property color mauve: "#cba6f7"
-    property color pink: "#f5c2e7"
-    property color yellow: "#f9e2af"
-    property color maroon: "#eba0ac"
-    property color teal: "#94e2d5"
+    property bool dynamicColorsEnabled: false
+    property color base: "#17151d"
+    property color mantle: "#201929"
+    property color crust: "#100d16"
+    property color text: "#f4effa"
+    property color subtext0: "#aaa2b6"
+    property color subtext1: "#dbd1e4"
+    property color surface0: "#24202c"
+    property color surface1: "#3b3247"
+    property color surface2: "#50435f"
+    property color overlay0: "#766680"
+    property color overlay1: "#91879d"
+    property color overlay2: "#aaa2b6"
+    property color blue: "#92a9d5"
+    property color sapphire: "#89bdc4"
+    property color peach: "#d8a88b"
+    property color green: "#a1bea6"
+    property color red: "#d0848e"
+    property color mauve: "#bf9ecb"
+    property color pink: "#dab9e2"
+    property color yellow: "#d8bf8d"
+    property color maroon: "#e69fa8"
+    property color teal: "#89bdc4"
 
     property string rawJson: ""
 
@@ -70,8 +70,8 @@ Item {
     }
 
     Timer {
-        interval: 1000 
-        running: true
+        interval: 1000
+        running: root.dynamicColorsEnabled
         repeat: true
         triggeredOnStart: true
         onTriggered: themeReader.running = true

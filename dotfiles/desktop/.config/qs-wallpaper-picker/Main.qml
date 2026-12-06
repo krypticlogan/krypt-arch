@@ -52,9 +52,9 @@ FloatingWindow {
         width: statusColumn.implicitWidth + 28
         height: statusColumn.implicitHeight + 18
         radius: 10
-        color: "#B51B1B1B"
+        color: "#eb201929"
         border.width: 1
-        border.color: "#55FFFFFF"
+        border.color: "#66536d"
 
         Column {
             id: statusColumn
@@ -75,7 +75,7 @@ FloatingWindow {
                         ? "LOCAL RESULTS"
                         : "NO LOCAL RESULTS"
                 }
-                color: "white"
+                color: "#f4effa"
                 font.bold: true
                 font.pixelSize: 12
                 font.family: "JetBrains Mono"
@@ -83,7 +83,7 @@ FloatingWindow {
 
             Text {
                 text: "Type to search locally • Press Enter to search online"
-                color: "#D9FFFFFF"
+                color: "#dbd1e4"
                 font.pixelSize: 11
                 font.family: "JetBrains Mono"
             }

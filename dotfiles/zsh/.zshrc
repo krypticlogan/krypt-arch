@@ -28,7 +28,13 @@ else
 fi
 
 setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_REDUCE_BLANKS
+# Keep terminal pickers in the desktop palette when no custom options are set.
+if [[ -z ${FZF_DEFAULT_OPTS:-} ]]; then
+    export FZF_DEFAULT_OPTS='--color=fg:#f4effa,bg:-1,hl:#bf9ecb,fg+:#f4effa,bg+:#50435f,hl+:#dab9e2,prompt:#bf9ecb,pointer:#bf9ecb'
+fi
+
+export ANI_CLI_MODE="${ANI_CLI_MODE:-dub}"
 export ANI_CLI_QUALITY=best
-export ANI_CLI_DOWNLOAD_DIR="$HOME/Downloads/Anime"
+export ANI_CLI_DOWNLOAD_DIR="$HOME/downloads/Anime"
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'

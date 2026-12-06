@@ -11,6 +11,7 @@ if [[ $# -gt 1 || ( $# -eq 1 && $1 != --aur ) ]]; then
 fi
 
 project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+"$project/scripts/home-dirs.sh"
 "$project/scripts/packages.sh"
 "$project/scripts/dotfiles.sh"
 
@@ -33,6 +34,8 @@ if [[ ! -e "$spotifast_config/settings.json" && ! -L "$spotifast_config/settings
 fi
 
 xdg-mime default zen.desktop x-scheme-handler/http x-scheme-handler/https text/html
+python3 "$project/scripts/zen-transparency.py"
+xdg-mime default mpv.desktop video/mp4 video/webm video/x-matroska
 
 user=$(id -un)
 login_entry=$(getent passwd "$user")

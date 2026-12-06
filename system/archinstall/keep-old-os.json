@@ -1,0 +1,13 @@
+{
+    "disk_config": {
+        "config_type": "pre_mounted_config",
+        "mountpoint": "/mnt/archinstall"
+    },
+    "bootloader_config": {
+        "bootloader": "Systemd-boot",
+        "uki": true,
+        "removable": false
+    },
+    "network_config": { "type": "nm" },
+    "packages": ["git", "sudo"]
+}

@@ -1,4 +1,5 @@
 networkmanager
+tailscale
 bluez
 systemd
 greetd

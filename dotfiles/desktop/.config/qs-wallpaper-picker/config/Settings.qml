@@ -24,8 +24,8 @@ QtObject {
     property bool uiAnimationsEnabled: true
     property real uiAnimationScale: 1.0
 
-    property string wallpaperTransitionType: "random"
-    property real wallpaperTransitionDuration: 0.6
+    property string wallpaperTransitionType: "fade"
+    property real wallpaperTransitionDuration: 0.4
     property int wallpaperTransitionFps: 60
 
     property int closeDelayMs: 120

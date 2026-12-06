@@ -6,7 +6,6 @@ import Qt.labs.folderlistmodel
 import QtMultimedia
 import Quickshell
 import Quickshell.Io
-import "../" 
 import QtQuick.Dialogs
 import "config"
 
@@ -73,7 +72,10 @@ Item {
         onTriggered: Qt.quit()
     }
 
-    MatugenColors { id: _theme }
+    MatugenColors {
+        id: _theme
+        dynamicColorsEnabled: settings.enableDynamicColors
+    }
 
     // -------------------------------------------------------------------------
     // PROPERTIES & IPC RECEIVER
@@ -1761,7 +1763,7 @@ Item {
                                 ? (window.currentFilter === modelData.name ? _theme.surface2 : "transparent") 
                                 : modelData.hex
                         
-                        border.color: window.currentFilter === modelData.name ? _theme.text : Qt.rgba(_theme.surface1.r, _theme.surface1.g, _theme.surface1.b, 0.6)
+                        border.color: window.currentFilter === modelData.name ? _theme.mauve : Qt.rgba(_theme.surface1.r, _theme.surface1.g, _theme.surface1.b, 0.6)
                         border.width: window.currentFilter === modelData.name ? window.s(2) : 1
                         scale: window.currentFilter === modelData.name ? 1.15 : (filterMouse.containsMouse ? 1.08 : 1.0)
                         
@@ -1846,7 +1848,7 @@ Item {
                 clip: true
                 
                 color: window.currentFilter === "Search" ? Qt.rgba(_theme.surface2.r, _theme.surface2.g, _theme.surface2.b, 0.8) : "transparent"
-                border.color: window.currentFilter === "Search" ? Qt.rgba(_theme.text.r, _theme.text.g, _theme.text.b, 0.5) : Qt.rgba(_theme.surface1.r, _theme.surface1.g, _theme.surface1.b, 0.6)
+                border.color: window.currentFilter === "Search" ? _theme.mauve : Qt.rgba(_theme.surface1.r, _theme.surface1.g, _theme.surface1.b, 0.6)
                 border.width: window.currentFilter === "Search" ? window.s(2) : 1
                 
                 Behavior on width { NumberAnimation { duration: window.anim(600); easing.type: Easing.OutBack; easing.overshoot: 0.5 } }

@@ -24,5 +24,9 @@ deploy_config() {
 
 deploy_config "$project/system/greetd/config.toml" /etc/greetd/config.toml
 deploy_config "$project/system/greetd/pam" /etc/pam.d/greetd
+install -d -m 755 /etc/NetworkManager/conf.d
+deploy_config "$project/system/networkmanager/20-rtl8723de-powersave.conf" \
+    /etc/NetworkManager/conf.d/20-rtl8723de-powersave.conf
 
-systemctl enable NetworkManager.service bluetooth.service systemd-timesyncd.service greetd.service
+systemctl enable NetworkManager.service tailscaled.service bluetooth.service \
+    systemd-timesyncd.service greetd.service

@@ -7,6 +7,7 @@
     "margin-left": 6,
     "margin-right": 6,
     "reload_style_on_change": true,
+    "on-sigusr1": "toggle",
 
     "modules-left": [
         "custom/launcher",
@@ -35,13 +36,29 @@
 
     "custom/launcher": {
         "format": " ",
-        "tooltip": false,
+        "tooltip-format": "Apps · click\nKeyboard shortcuts · right-click",
         "on-click": "fuzzel",
         "on-click-right": "~/.config/hypr/scripts/keybinds.sh"
     },
 
     "hyprland/workspaces": {
-        "format": "{id}",
+        "format": "{icon}{id}",
+        "format-icons": {
+            "1": " ",
+            "2": " ",
+            "3": "󰖟 ",
+            "4": "󰐊 ",
+            "9": " ",
+            "default": ""
+        },
+        "tooltips": {
+            "1": "1 · Terminal",
+            "2": "2 · Editor",
+            "3": "3 · Browser",
+            "4": "4 · Media",
+            "9": "9 · System monitor",
+            "default": "Workspace {id}"
+        },
         "on-click": "activate",
         "sort-by-number": true
     },
@@ -74,7 +91,7 @@
         },
         "format": "<span size=\"large\"></span> {usage}%",
         "interval": 3,
-        "on-click": "kitty --class krypt-btop -o font_size=11 -e btop"
+        "on-click": "~/.config/hypr/scripts/btop.sh"
     },
 
     "memory": {
@@ -84,7 +101,7 @@
         },
         "format": "<span size=\"large\">󰍛</span> {}%",
         "interval": 3,
-        "on-click": "kitty --class krypt-btop -o font_size=11 -e btop"
+        "on-click": "~/.config/hypr/scripts/btop.sh"
     },
 
     "custom/storage": {
@@ -110,7 +127,9 @@
         },
         "scroll-step": 5,
         "max-volume": 100,
+        "tooltip-format": "{desc}\nClick: mixer · Middle-click: profiles · Right-click: mute",
         "on-click": "pavucontrol",
+        "on-click-middle": "pavucontrol --tab=5",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
 

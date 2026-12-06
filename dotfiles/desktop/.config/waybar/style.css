@@ -24,8 +24,8 @@ window#waybar {
 }
 
 window#waybar > box {
-    background: alpha(@bg, 0.72);
-    border: 1px solid #3b3247;
+    background: linear-gradient(110deg, alpha(#302438, 0.84), alpha(@bg, 0.72) 52%, alpha(#211a2b, 0.82));
+    border: 1px solid alpha(@accent, 0.28);
     border-radius: 18px;
 }
 
@@ -35,19 +35,28 @@ window#waybar > box {
 }
 
 #workspaces {
-    margin-left: 6px;
+    margin: 6px 0 6px 7px;
+    padding: 0 2px;
+    border-radius: 14px;
+    background: alpha(#110e16, 0.55);
+    border: 1px solid alpha(@accent, 0.14);
 }
 
 #workspaces button {
     background: transparent;
     color: @muted;
-    padding: 0 7px;
-    margin: 4px 2px;
-    border-radius: 5px;
+    padding: 0 6px;
+    margin: 2px 1px;
+    border-radius: 11px;
+}
+
+#workspaces button.visible {
+    color: @fg;
+    background: alpha(@accent, 0.16);
 }
 
 #workspaces button.active {
-    background: @accent;
+    background: linear-gradient(135deg, #dab9e2, @accent);
     color: @bg;
 }
 
@@ -57,10 +66,13 @@ window#waybar > box {
 }
 
 #workspaces button:hover {
-    background: @surface;
-    color: @fg;
     box-shadow: none;
     text-shadow: none;
+}
+
+#workspaces button:hover:not(.active):not(.urgent) {
+    background: alpha(@accent, 0.23);
+    color: @fg;
 }
 
 #custom-launcher,
@@ -84,6 +96,10 @@ window#waybar > box {
 #custom-launcher {
     min-width: 14px;
     background-image: radial-gradient(circle at center, transparent 4.25px, @accent 4.75px, @accent 7px, transparent 7.5px);
+}
+
+#custom-launcher:hover {
+    background-image: radial-gradient(circle at center, alpha(@accent, 0.24) 4.25px, #dab9e2 4.75px, #dab9e2 7px, alpha(@accent, 0.12) 7.5px, transparent 12px);
 }
 
 #bluetooth,
@@ -110,6 +126,11 @@ window#waybar > box {
 }
 
 #clock {
+    margin: 6px 0;
+    padding: 0 10px;
+    border-radius: 14px;
+    background: alpha(@accent, 0.11);
+    border: 1px solid alpha(@accent, 0.14);
     font-weight: 800;
 }
 
@@ -157,8 +178,8 @@ window#waybar > box {
 
 tooltip {
     background: @surface;
-    border: 1px solid @surface;
-    border-radius: 8px;
+    border: 1px solid alpha(@accent, 0.35);
+    border-radius: 10px;
 }
 
 tooltip label {

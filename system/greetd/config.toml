@@ -2,5 +2,5 @@
 vt = 1
 
 [default_session]
-command = "tuigreet --time --remember --asterisks --cmd 'uwsm start hyprland.desktop'"
+command = "tuigreet --time --remember --asterisks --width 56 --theme 'border=#3b3247;text=#f4effa;prompt=#bf9ecb;time=#aaa2b6;container=#17151d;input=#f4effa;action=#bf9ecb;button=#bf9ecb' --cmd 'uwsm start hyprland.desktop'"
 user = "greeter"

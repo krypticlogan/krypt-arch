@@ -1,7 +1,7 @@
 :root {
-  --cc-bg: rgba(23, 21, 29, 0.90);
-  --noti-border-color: #3b3247;
-  --noti-bg: 36, 32, 44;
+  --cc-bg: rgba(32, 25, 41, 0.9);
+  --noti-border-color: #53435d;
+  --noti-bg: 40, 33, 48;
   --noti-bg-alpha: 0.94;
   --noti-bg-darker: #17151d;
   --noti-bg-hover: #322b40;
@@ -11,7 +11,7 @@
   --text-color: #f4effa;
   --text-color-disabled: #aaa2b6;
   --bg-selected: #bf9ecb;
-  --border-radius: 10px;
+  --border-radius: 13px;
   --notification-icon-size: 44px;
   --font-size-body: 14px;
   --font-size-summary: 15px;
@@ -29,6 +29,23 @@ blankwindow {
 
 .notification-row .notification-background .notification.critical {
   border-color: #d0848e;
+}
+
+.notification .summary {
+  font-weight: 700;
+}
+
+.notification progressbar trough {
+  min-height: 5px;
+  background: #17151d;
+  border-radius: 4px;
+}
+
+.notification progressbar progress {
+  min-height: 5px;
+  background: #bf9ecb;
+  border: none;
+  border-radius: 4px;
 }
 
 .widget-title > label {

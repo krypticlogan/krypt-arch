@@ -81,7 +81,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 12,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
@@ -94,6 +94,14 @@ hl.config({
             render_power   = 2,
             color          = 0xb0090610,
             color_inactive = 0x70090610,
+        },
+
+        glow = {
+            enabled        = true,
+            color          = 0x30bf9ecb,
+            color_inactive = 0x00000000,
+            range          = 5,
+            render_power   = 2,
         },
 
         blur = {
@@ -352,11 +360,16 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "btop-monitor",
+    name = "media-workspace",
+    match = { class = "^(mpv|krypt-anime)$" },
+    workspace = "4",
+})
+
+hl.window_rule({
+    name = "btop-workspace",
     match = { class = "^krypt-btop$" },
-    float = true,
-    center = true,
-    size = "monitor_w*0.92 monitor_h*0.84",
+    workspace = "9",
+    fullscreen = true,
 })
 
 -- Hyprland-run windowrule

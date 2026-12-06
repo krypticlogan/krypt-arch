@@ -22,16 +22,30 @@ end
 
 -- Wallpapers
 exec("W", "~/.config/hypr/scripts/wallpaper-picker.sh", "Select wallpaper")
+exec("ALT + W", [[pkill -USR1 -u "$(id -u)" -x waybar]], "Show or hide the desktop bar")
 -- ============================================================
 -- Applications
 -- ============================================================
 
 exec("SPACE", programs.launcher, "Open app launcher")
-exec("B", programs.browser, "Open browser")
+bind("B", function()
+    for _, window in pairs(hl.get_windows()) do
+        if window.class == "zen" or window.class == "zen-browser" then
+            hl.dispatch(dsp.focus({ workspace = 3 }))
+            return
+        end
+    end
+
+    hl.exec_cmd(programs.browser)
+end, "Open Zen or switch to workspace 3")
 exec("T", programs.terminal, "Open terminal")
 exec("E", programs.file_manager, "Open file manager")
 exec("Z", programs.editor, "Open editor")
 exec("SHIFT + D", "nwg-displays", "Arrange displays")
+exec("CTRL + D", "~/.config/hypr/scripts/display-profiles.sh", "Choose a saved display layout")
+exec("SHIFT + T", "~/.config/hypr/scripts/btop.sh", "Open system monitor")
+exec("SHIFT + M", [[PATH="$HOME/.local/bin:$PATH" mpv --player-operation-mode=pseudo-gui]], "Open media player")
+exec("SHIFT + A", [[kitty --class krypt-anime --title Ani-cli -e zsh -ic 'exec ani-cli']], "Browse anime")
 
 -- ============================================================
 -- Window management
@@ -61,6 +75,13 @@ for _, direction in ipairs(directions) do
     bind("SHIFT + " .. direction, dsp.window.move({
         direction = direction,
     }), "Move active window " .. direction)
+
+    local monitor = direction:sub(1, 1)
+    bind("CTRL + " .. direction, dsp.focus({ monitor = monitor }), "Focus display " .. direction)
+    bind("CTRL + SHIFT + " .. direction, dsp.window.move({
+        monitor = monitor,
+        follow = true,
+    }), "Move active window to display " .. direction)
 end
 
 -- ============================================================
@@ -126,45 +147,25 @@ exec("N", "swaync-client -t", "Toggle notification panel")
 -- Audio controls
 -- ============================================================
 
-hl.bind(
-    "XF86AudioRaiseVolume",
-    dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
-    { locked = true, repeating = true, description = "Raise volume" }
-)
+local function desktop_control(key, action, description, repeating)
+    hl.bind(
+        key,
+        dsp.exec_cmd("~/.config/hypr/scripts/desktop-controls.sh " .. action),
+        { locked = true, repeating = repeating, description = description }
+    )
+end
 
-hl.bind(
-    "XF86AudioLowerVolume",
-    dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-    { locked = true, repeating = true, description = "Lower volume" }
-)
-
-hl.bind(
-    "XF86AudioMute",
-    dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-    { locked = true, description = "Toggle speaker mute" }
-)
-
-hl.bind(
-    "XF86AudioMicMute",
-    dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-    { locked = true, description = "Toggle microphone mute" }
-)
+desktop_control("XF86AudioRaiseVolume", "volume-up", "Raise volume", true)
+desktop_control("XF86AudioLowerVolume", "volume-down", "Lower volume", true)
+desktop_control("XF86AudioMute", "speaker-mute", "Toggle speaker mute", false)
+desktop_control("XF86AudioMicMute", "mic-mute", "Toggle microphone mute", false)
 
 -- ============================================================
 -- Brightness controls
 -- ============================================================
 
-hl.bind(
-    "XF86MonBrightnessUp",
-    dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),
-    { locked = true, repeating = true, description = "Raise brightness" }
-)
-
-hl.bind(
-    "XF86MonBrightnessDown",
-    dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),
-    { locked = true, repeating = true, description = "Lower brightness" }
-)
+desktop_control("XF86MonBrightnessUp", "brightness-up", "Raise brightness", true)
+desktop_control("XF86MonBrightnessDown", "brightness-down", "Lower brightness", true)
 
 -- ============================================================
 -- Media playback

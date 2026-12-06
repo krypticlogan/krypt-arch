@@ -3,6 +3,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaync")
     hl.exec_cmd("~/.config/hypr/scripts/wallpaper-picker.sh --restore")
     hl.exec_cmd("hypridle")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
     hl.exec_cmd("~/.config/hypr/scripts/hyprexpo.sh --startup")
 
     -- System tray
