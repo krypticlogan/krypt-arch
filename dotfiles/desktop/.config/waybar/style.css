@@ -43,21 +43,21 @@ window#waybar > box {
     color: @muted;
     padding: 0 7px;
     margin: 6px 1px;
-    border-bottom: 2px solid transparent;
 }
 
 #workspaces button.visible {
+    background: alpha(@accent, 0.16);
     color: @fg;
 }
 
 #workspaces button.active {
-    color: #dab9e2;
-    border-bottom-color: @accent;
+    background: @accent;
+    color: @bg;
 }
 
 #workspaces button.urgent {
-    color: @red;
-    border-bottom-color: @red;
+    background: @red;
+    color: @bg;
 }
 
 #workspaces button:hover {

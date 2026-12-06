@@ -42,7 +42,15 @@
     },
 
     "hyprland/workspaces": {
-        "format": "{id}",
+        "format": "{icon}{id}",
+        "format-icons": {
+            "1": " ",
+            "2": " ",
+            "3": "󰖟 ",
+            "4": "󰐊 ",
+            "9": " ",
+            "default": ""
+        },
         "tooltips": {
             "1": "1 · Terminal",
             "2": "2 · Editor",
