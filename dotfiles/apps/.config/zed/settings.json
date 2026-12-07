@@ -6,6 +6,12 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "git": {
+    "diff_base": "head"
+  },
+  "auto_install_extensions": {
+    "zig": true,
+  },
   "cli_default_open_behavior": "existing_window",
   "icon_theme": {
     "mode": "dark",
@@ -15,7 +21,7 @@
   "format_on_save": "on",
   "cursor_shape": "block",
   "relative_line_numbers": "disabled",
-  "soft_wrap": "prefer_line",
+  "soft_wrap": "editor_width",
   "sticky_scroll": {
     "enabled": true, // Whether to stick scopes to the top of the editor. Disabled by default.
   },
@@ -96,19 +102,14 @@
       },
     },
     "zls": {
-      "initialization_options": {
-        "enable_inlay_hints": true,
-        "inlay_hints_show_parameter_name": true,
-        "inlay_hints_show_variable_type_hints": true,
-        "inlay_hints_show_struct_literal_field_type": true,
-        "inlay_hints_hide_redundant_param_names": true,
-
-      },
       "settings": {
         "zls": {
           "enable_build_on_save": true,
-          "build_on_save_args": ["check"],
-          "warn-style": true,
+          "inlay_hints_show_parameter_name": true,
+          "inlay_hints_show_variable_type_hints": true,
+          "inlay_hints_show_struct_literal_field_type": true,
+          "inlay_hints_hide_redundant_param_names": true,
+          "warn_style": true,
         },
       },
     },

@@ -3,5 +3,5 @@ return {
     browser = "zen-browser",
     file_manager = "thunar",
     launcher = "fuzzel",
-    editor = "zed",
+    editor = "zeditor",
 }
