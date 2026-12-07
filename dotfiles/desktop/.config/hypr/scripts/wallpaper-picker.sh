@@ -30,10 +30,10 @@ fi
 
 if [[ ${1:-} == --restore ]] || pgrep -u "$UID" -x hyprpaper >/dev/null; then
     last="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper_picker/last_wallpaper"
-    if [[ -s "$last" ]]; then
-        "$picker/scripts/restore_wallpaper.sh"
-    elif [[ -f "$QS_WALLPAPER_DIR/great_wave.jpg" ]]; then
-        awww img --transition-type none "$QS_WALLPAPER_DIR/great_wave.jpg"
+    if [[ ! -s "$last" ]] || ! "$picker/scripts/restore_wallpaper.sh"; then
+        if [[ -f "$QS_WALLPAPER_DIR/great_wave.jpg" ]]; then
+            awww img --transition-type none "$QS_WALLPAPER_DIR/great_wave.jpg"
+        fi
     fi
     pkill -u "$UID" -x hyprpaper || true
 fi

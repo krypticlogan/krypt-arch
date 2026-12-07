@@ -2,3 +2,4 @@ zen-browser-bin
 spotifast-bin
 mpvpaper
 ani-cli
+zvm-bin

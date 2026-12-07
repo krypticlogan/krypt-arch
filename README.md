@@ -2,7 +2,7 @@
 
 An Arch Linux desktop with Hyprland, UWSM, Waybar, Fuzzel, Kitty, Zed, and Zen Browser. GNU Stow links the user configuration from this checkout.
 
-## Install from the Arch USB
+## Install Arch from the live TTY
 
 Boot the official Arch ISO, connect to the network, and open this checkout in the live shell. Run `./scripts/install-arch.sh` as root. The installer lists the disks and offers a guided installation or the option to keep an existing OS. **Installing can permanently destroy data. Back up important files and check the target devices before confirming.**
 
@@ -16,7 +16,19 @@ mount --mkdir /dev/ARCH_EFI /mnt/archinstall/boot
 
 In Archinstall, set up a sudo user and keep the pre-mounted layout and systemd-boot. Choose **Save configuration → Save all** and use the temporary directory printed by the script. Choose **Install** to finish the dry run. The script validates the saved plan, prints the destinations, and asks you to type `INSTALL` before writing. Once installed, use the firmware boot menu to choose between Arch and the old OS.
 
-## Fresh install
+### Intel Mac with Apple T2
+
+From the [T2 Arch ISO](https://github.com/t2linux/archiso-t2/releases/latest), connect to the network and run this from the checkout as root:
+
+```bash
+./scripts/install-arch.sh -t2
+```
+
+This opens the ISO's `t2archinstall` after confirmation. To keep macOS, prepare space in macOS Disk Utility, then use **Prepare Partitions** for the empty placeholder or **Mount Existing** for prepared Linux partitions. Select only the intended Linux targets, create a sudo user, and leave the desktop for bootstrap. The installer sets up the T2 kernel and bootloader. If the live image lacks `t2archinstall`, follow the [T2 Arch installation guide](https://wiki.t2linux.org/distributions/arch/installation/).
+
+Use wired networking or USB tethering if Wi-Fi is unavailable. Supported Broadcom adapters need model-specific firmware from macOS. See the [T2 Wi-Fi and Bluetooth guide](https://wiki.t2linux.org/guides/wifi-bluetooth/) if firmware is missing. After reboot, confirm that the installed system is running the T2 kernel before setting up the desktop.
+
+## Initial desktop setup
 
 Start from a bootable x86-64 Arch installation with internet access, a non-root user with sudo access, and graphics support for your hardware.
 
@@ -27,7 +39,7 @@ cd krypt-arch
 ./bootstrap.sh
 ```
 
-Bootstrap installs official packages and builds Zen Browser, Spotifast, mpvpaper, and Ani-cli from the AUR as your user. It installs greetd and its GNOME Keyring PAM hooks, enables the system services, links the desktop files, and sets Zsh and Zen as the login shell and browser defaults. Reboot and sign in through Tuigreet. The Login keyring unlocks when its password matches your sign-in password.
+Bootstrap installs official Arch packages, configures greetd and its GNOME Keyring PAM hooks, enables services, links the desktop files, and sets Zsh as the login shell. Firefox is available immediately. When `Super+B` launches a new browser window, it prefers Zen if installed. The official development packages include GitHub CLI, Cargo, Node.js and npm, Codex, Fastfetch, Neovim, ripgrep, and the HyprExpo build tools. Reboot and sign in through Tuigreet. The Login keyring unlocks when its password matches your sign-in password.
 
 On a fresh home, bootstrap creates `~/desktop`, `~/documents`, `~/downloads`, `~/pictures`, and `~/.local/bin`. Zen uses the system download directory, `~/downloads`, unless the browser has a custom folder selected. Ani-cli downloads to `~/downloads/Anime`.
 
@@ -35,21 +47,33 @@ On Realtek RTL8723DE adapters, NetworkManager defaults to Wi-Fi power saving off
 
 Bootstrap enables Tailscale. After rebooting, run `sudo tailscale up` and follow the sign-in link to join your tailnet.
 
-Package selection is defined in `packages/` and follows Arch's current repositories. Run `./scripts/dotfiles.sh` to apply only the Stow packages.
+Package selection is defined in `packages/`. Run `./bootstrap.sh` again to retry initial setup, or `./scripts/dotfiles.sh` to apply just the Stow packages. Stow reports conflicts and continues linking the other packages.
+
+## Optional finalization
+
+Run this as the desktop user whenever you want the AUR packages:
+
+```bash
+./scripts/finalize.sh
+```
+
+This installs Zen Browser, Spotifast, mpvpaper, Ani-cli, and ZVM, then applies the available apps' preferences. Pass package names to install a subset, such as `./scripts/finalize.sh zvm-bin zen-browser-bin`. Each package is attempted independently. Rerun finalization to retry failures. Packages already installed are skipped. Run `./bootstrap.sh --aur` to do both phases in one invocation. Use `zvm install <version>` to select the Zig toolchain for your project.
+
+To enable the optional workspace overview, run `~/.config/hypr/scripts/hyprexpo.sh` after signing in to Hyprland. It builds against the running Hyprland version and may ask for your sudo password.
 
 ## Displays and workspaces
 
 - **Super+Shift+D** opens display settings. Saved monitor layouts apply to the current machine.
 - **Super+Ctrl+arrow** focuses a display. Add **Shift** to move the focused window there. **Super+Ctrl+D** picks a saved display profile, or opens display settings if you have none.
-- **Super+Tab** opens HyprExpo. On first login, a terminal prepares the plugin for the running Hyprland version and may ask for your sudo password. If the build fails, run `~/.config/hypr/scripts/hyprexpo.sh` from a terminal in Hyprland to retry.
+- **Super+Tab** opens HyprExpo after its optional setup.
 - Drag window borders to resize, or use **Super+right-drag**. **Super+V** toggles floating mode.
 - **Super+H** hides the focused window. **Super+Shift+H** shows hidden windows. Focus one and use **Super+Shift+1–0** to move it to a numbered workspace.
-- New Kitty, Zed, and Zen windows start on workspaces **1**, **2**, and **3**, respectively.
+- New Kitty, Zed, and browser windows start on workspaces **1**, **2**, and **3**, respectively.
 
 ## Everyday use
 
 - **Super+Shift+/** opens keyboard shortcuts. Right-clicking the Waybar launcher opens the same list.
-- **Super+W** opens [QS Wallpaper Picker](https://github.com/magetsu002/qs-wallpaper-picker). Click **Import** to copy images into `~/.local/share/wallpapers`, or click an image to set your desktop wallpaper. The last desktop selection is restored on sign-in. The bundled picker is based on upstream revision `64692fa`.
+- **Super+W** opens [QS Wallpaper Picker](https://github.com/magetsu002/qs-wallpaper-picker). Click **Import** to copy images into `~/.local/share/wallpapers`, or click an image to set your desktop wallpaper. The last desktop selection is restored on sign-in. Video wallpapers require the optional mpvpaper package. The bundled picker is based on upstream revision `64692fa`.
 - **Super+Alt+W** toggles Waybar to give the wallpaper the full desktop.
 - Click the Waybar clock to open the calendar. Hover over storage usage to see mounted drives.
 - **Super+N** opens notifications. Right-click the Waybar notification icon to toggle Do Not Disturb.

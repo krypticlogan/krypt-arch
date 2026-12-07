@@ -25,7 +25,11 @@ fi
 
 if [[ ! -f "$wallpaper" ]]; then
     echo "Stored wallpaper no longer exists: $wallpaper" >&2
-    exit 0
+    exit 1
+fi
+if [[ $wallpaper_type == video ]] && ! command -v mpvpaper >/dev/null; then
+    echo 'Install mpvpaper to restore the saved video wallpaper.' >&2
+    exit 1
 fi
 
 pkill mpvpaper 2>/dev/null || true
@@ -43,8 +47,7 @@ else
     awww img \
         --transition-type fade \
         --transition-duration 0.4 \
-        "$wallpaper" \
-        >/dev/null 2>&1 || true
+        "$wallpaper"
 fi
 
 ml4w_mode="${QS_WALLPAPER_ENABLE_ML4W:-0}"

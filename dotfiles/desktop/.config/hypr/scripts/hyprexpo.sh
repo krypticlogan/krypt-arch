@@ -7,10 +7,10 @@ registered() {
 }
 
 if [[ ${1:-} == --startup ]]; then
-    if registered && hyprpm reload; then
-        exit 0
+    if registered; then
+        hyprpm reload
     fi
-    exec kitty --class krypt-plugin-setup --title "HyprExpo setup" "$0"
+    exit 0
 fi
 
 # Build against the ABI of the installed and running Hyprland session.

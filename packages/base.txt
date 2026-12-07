@@ -1,4 +1,5 @@
 stow
 zsh
+zsh-autosuggestions
 libnotify
 xdg-utils

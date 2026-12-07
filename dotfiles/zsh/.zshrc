@@ -15,7 +15,14 @@ bindkey -e
 export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
 if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
     ZSH_THEME=robbyrussell
-    plugins=(git zsh-autosuggestions)
+    plugins=(git)
+    for plugins_dir in "${ZSH_CUSTOM:-$ZSH/custom}/plugins" "$ZSH/plugins"; do
+        if [[ -r "$plugins_dir/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh" ]]; then
+            plugins+=(zsh-autosuggestions)
+            break
+        fi
+    done
+    unset plugins_dir
     source "$ZSH/oh-my-zsh.sh"
     PROMPT="krypt ${PROMPT}"
 else
@@ -25,6 +32,10 @@ else
     compinit -d "$zsh_cache/zcompdump"
     unset zsh_cache
     PROMPT='%F{blue}%n@%m%f %F{cyan}%~%f %# '
+fi
+if (( ! $+functions[_zsh_autosuggest_start] )) &&
+    [[ -r /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 fi
 
 setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_REDUCE_BLANKS

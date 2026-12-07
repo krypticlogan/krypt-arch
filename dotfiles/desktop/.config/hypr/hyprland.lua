@@ -355,7 +355,7 @@ hl.window_rule({
 
 hl.window_rule({
     name = "browser-workspace",
-    match = { class = "^(zen|zen-browser)$" },
+    match = { class = "^(zen|zen-browser|firefox|org[.]mozilla[.]firefox)$" },
     workspace = "3",
 })
 

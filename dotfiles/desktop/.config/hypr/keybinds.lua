@@ -30,14 +30,14 @@ exec("ALT + W", [[pkill -USR1 -u "$(id -u)" -x waybar]], "Show or hide the deskt
 exec("SPACE", programs.launcher, "Open app launcher")
 bind("B", function()
     for _, window in pairs(hl.get_windows()) do
-        if window.class == "zen" or window.class == "zen-browser" then
+        if programs.browser_classes[(window.class or ""):lower()] then
             hl.dispatch(dsp.focus({ workspace = 3 }))
             return
         end
     end
 
     hl.exec_cmd(programs.browser)
-end, "Open Zen or switch to workspace 3")
+end, "Open browser or switch to workspace 3")
 exec("T", programs.terminal, "Open terminal")
 exec("E", programs.file_manager, "Open file manager")
 exec("Z", programs.editor, "Open editor")
@@ -45,7 +45,11 @@ exec("SHIFT + D", "nwg-displays", "Arrange displays")
 exec("CTRL + D", "~/.config/hypr/scripts/display-profiles.sh", "Choose a saved display layout")
 exec("SHIFT + T", "~/.config/hypr/scripts/btop.sh", "Open system monitor")
 exec("SHIFT + M", [[PATH="$HOME/.local/bin:$PATH" mpv --player-operation-mode=pseudo-gui]], "Open media player")
-exec("SHIFT + A", [[kitty --class krypt-anime --title Ani-cli -e zsh -ic 'exec ani-cli']], "Browse anime")
+exec("SHIFT + A", [[if command -v ani-cli >/dev/null; then
+    exec kitty --class krypt-anime --title Ani-cli -e zsh -ic 'exec ani-cli'
+else
+    notify-send 'Ani-cli' 'Install ani-cli with optional finalization.'
+fi]], "Browse anime")
 
 -- ============================================================
 -- Window management

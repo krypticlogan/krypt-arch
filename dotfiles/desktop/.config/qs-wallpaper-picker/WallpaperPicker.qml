@@ -368,6 +368,11 @@ Item {
                 export THUMB_FILE="${escThumb}"
                 export RELOAD_SCRIPT="${escReload}"
 
+                if [ "${isVideo}" = "true" ] && ! command -v mpvpaper >/dev/null; then
+                    notify-send "Video wallpapers" "Install mpvpaper with optional finalization."
+                    exit 1
+                fi
+
                 mkdir -p "$HOME/.cache/wallpaper_picker"
                 printf '%s|%s\n' "${lastType}" "$WALL_FILE" > "$HOME/.cache/wallpaper_picker/last_wallpaper"
 

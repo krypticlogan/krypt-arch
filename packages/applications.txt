@@ -1,7 +1,7 @@
 thunar
 gvfs
 zed
-github-cli
+firefox
 btop
 pavucontrol
 mpv

@@ -97,21 +97,39 @@ install_preserving_old_os() (
     archinstall --silent --config "$config" --creds "$creds"
 )
 
+install_t2() {
+    [[ -d /sys/firmware/efi/efivars ]] || fail "Boot the T2 Arch ISO in UEFI mode."
+    command -v t2archinstall >/dev/null ||
+        fail "t2archinstall is unavailable. Use the T2 Arch ISO with its installer, or follow https://wiki.t2linux.org/distributions/arch/installation/."
+
+    printf '\nThe T2 installer prepares the installed system and its T2 kernel.\n'
+    printf 'To keep macOS, choose Prepare Partitions for an empty placeholder or Mount Existing for prepared Linux partitions.\n'
+    printf 'Create a sudo user and leave desktop installation for ./bootstrap.sh after reboot.\n'
+    confirm T2 || return 0
+    t2archinstall
+}
+
 main() {
     local mode=${1:-}
-    if [[ $mode == --help || $mode == -h ]]; then
-        printf 'Usage: %s [--keep-old-os | --guided]\n' "$0"
-        printf 'Run as root from the official Arch ISO. Installation can destroy data.\n'
+    if [[ $# -eq 1 && ( $mode == --help || $mode == -h ) ]]; then
+        printf 'Usage: %s [--keep-old-os | --guided | --t2]\n' "$0"
+        printf 'Run as root from the Arch live ISO. Use --t2 (also -t2) on the T2 Arch ISO. Installation can destroy data.\n'
         return
     fi
-    [[ $# -le 1 && ( -z $mode || $mode == --keep-old-os || $mode == --guided ) ]] ||
+    [[ $# -le 1 && ( -z $mode || $mode == --keep-old-os || $mode == --guided ||
+        $mode == --t2 || $mode == -t2 ) ]] ||
         fail "Use --help to see the available options."
-    (( EUID == 0 )) && [[ -d /run/archiso ]] || fail "Run as root from the official Arch live ISO."
-    command -v archinstall >/dev/null || fail "Archinstall is unavailable on this live medium."
+    (( EUID == 0 )) && [[ -d /run/archiso ]] || fail "Run as root from the Arch live ISO."
 
     printf 'WARNING: Installing an OS can permanently destroy data or change how the computer boots.\n'
     printf 'Back up important files and verify the target devices.\n\n'
     lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+    if [[ $mode == --t2 || $mode == -t2 ]]; then
+        install_t2
+        return
+    fi
+
+    command -v archinstall >/dev/null || fail "Archinstall is unavailable on this live medium."
     if [[ -z $mode ]]; then
         printf '\n1) Keep the existing OS (prepared Arch root and EFI partitions)\n2) Guided installation (may erase selected disks)\n'
         printf 'Choose 1 or 2, or press Enter to cancel: '
