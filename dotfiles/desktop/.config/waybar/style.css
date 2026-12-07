@@ -117,6 +117,7 @@ window#waybar > box {
 #bluetooth,
 #custom-notifications,
 #custom-extras,
+#custom-tailscale,
 #custom-power {
     font-size: 18px;
     min-width: 30px;

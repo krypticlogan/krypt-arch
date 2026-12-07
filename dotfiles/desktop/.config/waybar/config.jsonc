@@ -178,7 +178,7 @@
             "reveal-delay": 120,
             "transition-duration": 160
         },
-        "modules": ["custom/extras", "tray#extras"]
+        "modules": ["custom/extras", "tray#extras", "custom/tailscale"]
     },
 
     "custom/extras": {
@@ -190,6 +190,12 @@
         "icon-size": 22,
         "spacing": 6,
         "ignore-list": ["nm-applet", "blueman"]
+    },
+
+    "custom/tailscale": {
+        "format": "󰖂",
+        "tooltip-format": "Tailscale",
+        "on-click": "~/.config/waybar/tailscale.sh"
     },
 
     "custom/notifications": {

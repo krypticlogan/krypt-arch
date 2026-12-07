@@ -53,6 +53,7 @@ Package selection is defined in `packages/` and follows Arch's current repositor
 - **Super+Alt+W** toggles Waybar to give the wallpaper the full desktop.
 - Click the Waybar clock to open the calendar. Hover over storage usage to see mounted drives.
 - **Super+N** opens notifications. Right-click the Waybar notification icon to toggle Do Not Disturb.
+- Open Waybar’s extras drawer and click the VPN icon for Tailscale status, connection controls, and your Tailscale IP.
 - Zen uses a translucent browser interface with normal webpage backgrounds. Quit and reopen Zen after applying the preference. To restore the stock appearance, remove the Krypt Zen transparency block from the profile's `user.js` and reset `zen.widget.linux.transparency` in `about:config`.
 
 ## Media and power
